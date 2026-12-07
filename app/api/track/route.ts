@@ -2,9 +2,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase/server";
 
-// Known bot UA substrings — extend as needed
+// Known bot UA substrings - extend as needed
 const BOT_PATTERNS =
   /bot|crawl|spider|slurp|search|facebookexternalhit|preview|lighthouse|google-read-aloud|adsbot/i;
+
+const MAX_PATH_LENGTH = 500;
+const MAX_REFERRER_LENGTH = 500;
+
+function cleanPath(value: unknown): string {
+  if (typeof value !== "string" || !value.startsWith("/")) {
+    return "/";
+  }
+  return value.slice(0, MAX_PATH_LENGTH);
+}
+
+function cleanReferrer(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length === 0) {
+    return undefined;
+  }
+  return value.slice(0, MAX_REFERRER_LENGTH);
+}
 
 export const runtime = "edge";
 
@@ -16,9 +33,8 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const path: string = typeof body.path === "string" ? body.path : "/";
-    const referrer: string | undefined =
-      typeof body.referrer === "string" ? body.referrer : undefined;
+    const path = cleanPath(body.path);
+    const referrer = cleanReferrer(body.referrer);
 
     // Country from Vercel/Cloudflare header (no-op on local dev)
     const country =
