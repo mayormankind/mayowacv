@@ -110,9 +110,11 @@ mayowacv/
 │   │   ├── page.tsx
 │   │   ├── saas/page.tsx
 │   │   ├── ecommerce/page.tsx
-│   │   └── fintech/page.tsx
-│   ├── stacks/page.tsx
-│   ├── api/contact/route.ts
+│   ├── api/
+│   │   ├── contact/route.ts
+│   │   ├── projects/route.ts
+│   │   ├── projects/[slug]/route.ts
+│   │   └── track/route.ts
 │   ├── sitemap.ts
 │   ├── robots.ts
 │   ├── manifest.ts
@@ -144,6 +146,15 @@ mayowacv/
 ## Environment Variables
 
 Copy `.env.example` to `.env.local` and fill in your real values. Do not commit `.env.local` to version control.
+
+| Variable | Used for |
+|---|---|
+| `SMTP_USER` | Gmail address used to send contact-form emails |
+| `SMTP_PASS` | Gmail app password for SMTP |
+| `SMTP_FROM` | Sender address shown on contact-form emails |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional Google Search Console verification code |
 
 ---
 
@@ -179,7 +190,7 @@ The recommended deployment target is **Vercel**. Connect the GitHub repository a
 
 ## Notes
 
-- `manifest.ts` (the file you asked about) generates the PWA web app manifest automatically. It is what browsers read when a user installs your site as an app.
+- `app/manifest.ts` generates the PWA web app manifest. It is what browsers read when a user installs your site as an app.
 - The project uses Tailwind CSS v4 with `globals.css` for theming.
 - Framer Motion is used for entrance and interaction animations on supported components.
 
@@ -196,4 +207,4 @@ The recommended deployment target is **Vercel**. Connect the GitHub repository a
 
 ## License
 
-This project is private and is not licensed for public use.
+The source code is publicly visible but not licensed for reuse. All rights reserved.
