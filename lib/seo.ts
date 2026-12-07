@@ -7,7 +7,7 @@ export const AUTHOR_NAME = "Mayowa Makinde";
 export const AUTHOR_HANDLE = "@mayowamakinde23";
 export const AUTHOR_EMAIL = SITE.email;
 export const AUTHOR_LINKEDIN =
-  "https://www.linkedin.com/in/makinde-mayowa-4670a51bb";
+  "https://www.linkedin.com/in/mayowa-makinde-4670a51bb";
 export const AUTHOR_GITHUB = "https://github.com/mayormankind";
 export const AUTHOR_TWITTER = "https://x.com/mayowamakinde23";
 export const OG_IMAGE = `${BASE_URL}/images/og-image.png`;
