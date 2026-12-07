@@ -87,7 +87,7 @@ export const socials: Social[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    ref: "https://www.linkedin.com/in/makinde-mayowa-4670a51bb",
+    ref: "https://www.linkedin.com/in/mayowa-makinde-4670a51bb",
   },
   { id: "x", label: "X (Twitter)", ref: "https://x.com/mayowamakinde23" },
   { id: "github", label: "GitHub", ref: "https://github.com/mayormankind" },

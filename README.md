@@ -190,7 +190,7 @@ The recommended deployment target is **Vercel**. Connect the GitHub repository a
 **Mayowa Makinde** — Full-Stack Product Engineer
 
 - [Portfolio](https://www.mayowamakinde.dev)
-- [LinkedIn](https://www.linkedin.com/in/makinde-mayowa-4670a51bb)
+- [LinkedIn](https://www.linkedin.com/in/mayowa-makinde-4670a51bb)
 - [GitHub](https://github.com/mayormankind)
 - [Twitter / X](https://x.com/mayowamakinde23)
 
