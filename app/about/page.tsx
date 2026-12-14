@@ -85,28 +85,40 @@ const interests = [
 
 const timeline = [
   {
-    period: "2021",
-    milestone: "Started learning web development",
+    period: "Feb 2020",
+    milestone: "Frontend Engineer at Pyvot360",
     detail:
-      "Fell in love with the idea of creating anything from an idea and a text editor.",
+      "Started shipping production interfaces for real users and learned how much the small details matter. Stayed until April 2022.",
   },
   {
-    period: "2022",
-    milestone: "Built first client project",
+    period: "Oct 2021",
+    milestone: "Began my B.Tech at FUTA",
     detail:
-      "Delivered a real product for a real person. Realized this was what I wanted to do.",
+      "Started Information Systems at the Federal University of Technology, Akure, while continuing to build software alongside my studies.",
   },
   {
-    period: "2023",
-    milestone: "Started freelancing",
+    period: "Feb 2022",
+    milestone: "Independent software engineer",
     detail:
-      "Began working with early-stage startups and solo founders on web products.",
+      "Began building web products directly for clients and for my own ideas, mostly with React, Next.js and TypeScript.",
   },
   {
-    period: "2024",
-    milestone: "Built SaaS products",
+    period: "Jun 2024",
+    milestone: "SIWES at ValueMax Coder's Hub",
     detail:
-      "Shipped subscription platforms, dashboards, and multi-tenant applications end-to-end.",
+      "Spent June to November 2024 in Ibadan as a software development intern and backend development instructor.",
+  },
+  {
+    period: "Aug 2026",
+    milestone: "Software engineer contractor at Rexta Technologies",
+    detail:
+      "Joined Rexta as a contractor, building production web products with the team.",
+  },
+  {
+    period: "Nov 2026",
+    milestone: "Graduated with First Class Honours",
+    detail:
+      "Finished my B.Tech in Information Systems at FUTA with a CGPA of 4.51 out of 5.0. I also co-authored the TheoGrader research paper presented at SOCTHADICKconf'26.",
   },
   {
     period: "Present",
@@ -399,7 +411,7 @@ export default function AboutPage() {
               <SectionHeader
                 eyebrow="Timeline"
                 title="The path so far"
-                description={`${STATS.yearsBuilding} years of building products — from the first line of code to production SaaS.`}
+                description="From Pyvot360 in 2020 to graduating First Class at FUTA, building production software the whole way."
               />
             </AnimateIn>
           </div>
