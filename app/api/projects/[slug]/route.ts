@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase/server";
 import { keysToCamel } from "@/lib/utils/case-transform";
+import { normalizeProjectLinks } from "@/lib/utils/project-links";
 
 // app/api/projects/[slug]/route.ts
 export async function GET(
@@ -18,5 +19,5 @@ export async function GET(
     return Response.json({ error: "Not found" }, { status: 404 });
   }
 
-  return Response.json(keysToCamel(data));
+  return Response.json(normalizeProjectLinks(keysToCamel(data)));
 }

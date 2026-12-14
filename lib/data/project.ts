@@ -2,6 +2,7 @@
 import { cache } from "react";
 import { supabase } from "@/lib/supabase/server";
 import { keysToCamel } from "@/lib/utils/case-transform";
+import { normalizeProjectLiveUrl } from "@/lib/utils/project-links";
 import type {
   ArchitecturePoint,
   CaseStudySection,
@@ -125,7 +126,7 @@ export function normalizeProject(row: Record<string, any>): Project {
     images: stringArray(row.images),
     demoVideoUrl: cleanUrl(row.demoVideoUrl),
     links: {
-      live: cleanUrl(links.live),
+      live: normalizeProjectLiveUrl(links.live),
       repo: cleanUrl(links.repo),
       demo: cleanUrl(links.demo),
     },

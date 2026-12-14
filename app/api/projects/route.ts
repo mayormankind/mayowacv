@@ -2,6 +2,7 @@
 
 import { supabase } from "@/lib/supabase/server";
 import { keysToCamel } from "@/lib/utils/case-transform";
+import { normalizeProjectLinks } from "@/lib/utils/project-links";
 
 export async function GET() {
   const { data, error } = await supabase
@@ -14,5 +15,7 @@ export async function GET() {
     return Response.json({ error: error.message }, { status: 500 });
   }
 
-  return Response.json(keysToCamel(data));
+  return Response.json(
+    (keysToCamel(data) as unknown[]).map(normalizeProjectLinks),
+  );
 }
