@@ -10,22 +10,25 @@ import { BASE_URL, OG_IMAGE, buildPersonSchema, buildWebsiteSchema } from "@/lib
 import FinalCTA from "@/components/sections/finalCTA";
 import JsonLd from "@/components/ui/JsonLd";
 import type { Project } from "@/lib/data";
+import Link from "next/link";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Mayowa Makinde | Full-Stack Product Engineer",
+    absolute:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
   },
   description:
-    "Mayowa Makinde — Full-Stack Product Engineer. Building scalable SaaS platforms, data-driven dashboards, and high-performance web applications from idea to production.",
+    "Mayowa Makinde is a frontend and full-stack developer in Nigeria, available for remote roles. He builds web applications with React, Next.js and TypeScript, from dashboards and SaaS platforms to booking websites.",
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Mayowa Makinde | Full-Stack Product Engineer",
+    title:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
     description:
-      "Building scalable SaaS platforms, data-driven dashboards, and high-performance web applications from idea to production.",
+      "Frontend and full-stack developer in Nigeria, available for remote roles. React, Next.js and TypeScript web applications, dashboards and booking websites.",
     url: BASE_URL,
     images: [
       {
@@ -37,9 +40,10 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    title: "Mayowa Makinde | Full-Stack Product Engineer",
+    title:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
     description:
-      "Building scalable SaaS platforms, data-driven dashboards, and high-performance web applications.",
+      "Frontend and full-stack developer in Nigeria, available for remote roles. React, Next.js and TypeScript.",
     images: [OG_IMAGE],
   },
 };
@@ -65,6 +69,15 @@ export default async function HomePage() {
       <AboutPreview />
       <Testimonials />
       <FinalCTA />
+      <p className="text-center text-white/50 text-sm pb-16 -mt-8">
+        Running a business in Ibadan, Lagos or Akure?{" "}
+        <Link
+          href="/services/booking-websites"
+          className="text-primary font-bold hover:underline"
+        >
+          See booking websites
+        </Link>
+      </p>
     </>
   );
 }

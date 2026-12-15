@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/projects/citygates",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
+        source: "/projects/the-wok",
+        destination: "/projects/the-wok-restaurant-demo",
+        permanent: true,
+      },
+      {
+        source: "/services/fintech",
+        destination: "/services",
+        permanent: true,
+      },
+      {
         source: "/stacks",
         destination: "/about#toolbox",
         permanent: true,
