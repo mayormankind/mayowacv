@@ -10,6 +10,8 @@ export const AUTHOR_LINKEDIN =
   "https://www.linkedin.com/in/mayowa-makinde-4670a51bb";
 export const AUTHOR_GITHUB = "https://github.com/mayormankind";
 export const AUTHOR_TWITTER = "https://x.com/mayowamakinde23";
+export const AUTHOR_INSTAGRAM = "https://www.instagram.com/mankind_dev";
+export const AUTHOR_X = "https://x.com/RedMoonCoder";
 export const OG_IMAGE = `${BASE_URL}/images/og-image.png`;
 export const PROFILE_IMAGE = `${BASE_URL}/images/profile.png`;
 
@@ -36,8 +38,9 @@ export function buildPersonSchema() {
     sameAs: [
       AUTHOR_LINKEDIN,
       AUTHOR_GITHUB,
+      AUTHOR_INSTAGRAM,
+      AUTHOR_X,
       AUTHOR_TWITTER,
-      `https://twitter.com/mayowamakinde23`,
     ],
     address: {
       "@type": "PostalAddress",
@@ -214,6 +217,62 @@ export function buildBreadcrumbSchema(
       position: index + 1,
       name: item.name,
       item: item.url,
+    })),
+  };
+}
+
+export function buildProfessionalServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${BASE_URL}/services/booking-websites#service`,
+    name: "Mayowa Makinde",
+    url: `${BASE_URL}/services/booking-websites`,
+    description:
+      "Website design and online booking systems for caterers, salons, clinics, car rental businesses and small businesses in Ibadan, Lagos and Akure.",
+    telephone: "+2347040829383",
+    email: AUTHOR_EMAIL,
+    image: OG_IMAGE,
+    priceRange: "NGN",
+    areaServed: [
+      { "@type": "City", name: "Ibadan" },
+      { "@type": "City", name: "Lagos" },
+      { "@type": "City", name: "Akure" },
+      { "@type": "Country", name: "Nigeria" },
+    ],
+    sameAs: [AUTHOR_LINKEDIN, AUTHOR_GITHUB, AUTHOR_INSTAGRAM, AUTHOR_X],
+    founder: {
+      "@type": "Person",
+      "@id": `${BASE_URL}/#person`,
+    },
+    makesOffer: [
+      "Website design",
+      "Business website development",
+      "Online booking websites",
+      "E-commerce website development",
+      "Landing page design",
+      "Website redesign",
+      "Frontend development",
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  };
+}
+
+export function buildFaqSchema(
+  faqs: { question: string; answer: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }

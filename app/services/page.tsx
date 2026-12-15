@@ -4,7 +4,7 @@ import { BASE_URL, OG_IMAGE, buildBreadcrumbSchema } from "@/lib/seo";
 import { STATS } from "@/lib/site-config";
 import AnimateIn from "@/components/ui/AnimateIn";
 import JsonLd from "@/components/ui/JsonLd";
-import { ArrowRight, Code2, GraduationCap, Monitor, Server, Zap } from "lucide-react";
+import { ArrowRight, CalendarCheck, Code2, GraduationCap, Monitor, Server, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Services | Full-Stack Engineering & SaaS Development",
@@ -37,6 +37,20 @@ export const metadata: Metadata = {
 };
 
 const services = [
+  {
+    icon: CalendarCheck,
+    title: "Booking Websites",
+    description:
+      "Websites and online booking systems for caterers, salons, clinics, car rental businesses and small businesses in Ibadan, Lagos and Akure.",
+    features: [
+      "Online booking requests",
+      "WhatsApp enquiry path",
+      "Fast on phones",
+      "Google-ready pages",
+      "Website redesign",
+    ],
+    href: "/services/booking-websites",
+  },
   {
     icon: Code2,
     title: "Full-Stack Engineering",

@@ -29,11 +29,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Mayowa Makinde | Full-Stack Product Engineer",
+    default:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
     template: "%s | Mayowa Makinde",
   },
   description:
-    "Mayowa Makinde — Full-Stack Product Engineer specializing in high-performance SaaS platforms, data-driven dashboards, and scalable web applications with Next.js and React.",
+    "Mayowa Makinde is a frontend and full-stack developer in Nigeria, available for remote roles. He builds web applications with React, Next.js and TypeScript.",
   keywords: [
     "Mayowa Makinde",
     "Full-Stack Product Engineer",
@@ -44,6 +45,10 @@ export const metadata: Metadata = {
     "SaaS Developer",
     "Web Application Development",
     "Freelance Software Engineer",
+    "Frontend Developer Nigeria",
+    "Remote Frontend Developer",
+    "Website Designer Ibadan",
+    "Booking Websites Nigeria",
   ],
   authors: [{ name: AUTHOR_NAME, url: BASE_URL }],
   creator: AUTHOR_NAME,
@@ -62,9 +67,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "Mayowa Makinde Portfolio",
-    title: "Mayowa Makinde | Full-Stack Product Engineer",
+    title:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
     description:
-      "Mayowa Makinde — Building high-performance SaaS platforms, dashboards, and scalable web applications with Next.js and React.",
+      "Frontend and full-stack developer in Nigeria, available for remote roles. React, Next.js and TypeScript web applications and booking websites.",
     images: [
       {
         url: OG_IMAGE,
@@ -76,9 +82,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mayowa Makinde | Full-Stack Product Engineer",
+    title:
+      "Mayowa Makinde | Frontend and Full-Stack Developer, React, Next.js, TypeScript",
     description:
-      "Building scalable web applications and high-performance SaaS platforms.",
+      "Frontend and full-stack developer in Nigeria, available for remote roles. React, Next.js and TypeScript.",
     creator: AUTHOR_HANDLE,
     site: AUTHOR_HANDLE,
     images: [OG_IMAGE],
