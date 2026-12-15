@@ -141,6 +141,11 @@ const faqs = [
       "It depends on what your business needs, so I do not quote a price before we talk. Message me on WhatsApp, tell me about your business, and I will give you a clear quote after I understand the scope.",
   },
   {
+    question: "How do I pay?",
+    answer:
+      "We agree the scope, price and payment steps before work starts, so there are no surprises later.",
+  },
+  {
     question: "I already have a website. Can you redesign it?",
     answer:
       "Yes. Website redesign is one of my services. I can rebuild a slow or outdated site so it loads fast on phones and makes booking easy.",
