@@ -11,6 +11,7 @@ import AnimateIn from "@/components/ui/AnimateIn";
 import JsonLd from "@/components/ui/JsonLd";
 import { supabase } from "@/lib/supabase/server";
 import { keysToCamel } from "@/lib/utils/case-transform";
+import { normalizeProjectLinks } from "@/lib/utils/project-links";
 import type { Project } from "@/lib/data";
 
 export const revalidate = 3600;
@@ -52,7 +53,7 @@ export default async function ProjectsPage() {
     .order("created_at", { ascending: false });
 
   const projects: Project[] = dbProjects
-    ? (keysToCamel(dbProjects) as Project[])
+    ? (keysToCamel(dbProjects) as Project[]).map(normalizeProjectLinks)
     : [];
 
   return (

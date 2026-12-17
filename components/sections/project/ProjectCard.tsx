@@ -17,7 +17,10 @@ export default function ProjectCard({ projects }: { projects: Project[] }) {
       )}
       {projects.map((project, i) => (
         <AnimateIn key={project.slug} delay={i * 0.08} direction="up">
-          <div className="group border border-white/5 bg-surface/30 rounded-xl overflow-hidden flex flex-col h-full hover:border-white/10 transition-colors duration-300">
+          <div
+            id={project.slug}
+            className="group scroll-mt-32 border border-white/5 bg-surface/30 rounded-xl overflow-hidden flex flex-col h-full hover:border-white/10 transition-colors duration-300"
+          >
             {/* Logo on white or hero image fallback */}
             {project.logoImage ? (
               <div className="w-full aspect-video bg-white flex items-center justify-center p-8">

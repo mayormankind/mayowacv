@@ -2,7 +2,7 @@
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
 import { supabase } from "@/lib/supabase/server";
@@ -110,6 +110,19 @@ export default async function ProjectDetails({
   ]);
 
   if (!project) {
+    // "/projects/kmj" is the short link people guess and share, but the
+    // KMJ project is published under a longer CMS slug. Send the short
+    // link to the real case study instead of a 404, and fall back to the
+    // projects listing if KMJ is ever unpublished.
+    if (slug.toLowerCase() === "kmj") {
+      const kmj = allProjects.find(
+        (p) =>
+          p.slug.toLowerCase() !== "kmj" &&
+          (p.slug.toLowerCase().includes("kmj") ||
+            p.title.toLowerCase().includes("kmj")),
+      );
+      redirect(kmj ? `/projects/${kmj.slug}` : "/projects");
+    }
     notFound();
   }
 
