@@ -83,50 +83,6 @@ const interests = [
   { Icon: Github, label: "Open Source" },
 ];
 
-const timeline = [
-  {
-    period: "Feb 2020",
-    milestone: "Frontend Engineer at Pyvot360",
-    detail:
-      "First frontend role, building interfaces in Ibadan.",
-  },
-  {
-    period: "Oct 2021",
-    milestone: "Started B.Tech Information Systems at FUTA",
-    detail:
-      "Started Information Systems at FUTA.",
-  },
-  {
-    period: "2022",
-    milestone: "Independent Software Engineer",
-    detail:
-      "Went independent with full-stack product work.",
-  },
-  {
-    period: "Jun to Nov 2024",
-    milestone: "ValueMax SIWES",
-    detail:
-      "Industrial training and backend teaching at ValueMax.",
-  },
-  {
-    period: "Aug 2026",
-    milestone: "Software Engineer contractor at Rexta Technologies",
-    detail:
-      "Joined Rexta Technologies as a contractor.",
-  },
-  {
-    period: "Nov 2026",
-    milestone: "Graduated FUTA with First Class",
-    detail:
-      "Finished my degree and presented the TheoGrader paper.",
-  },
-  {
-    period: "Present",
-    milestone: "Today",
-    detail: "Building full-stack products and open to remote work.",
-  },
-];
-
 const experience = [
   {
     period: "Aug 2026 to Present",
@@ -529,72 +485,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* ─── Section 5 · Professional Timeline ───────────────────────────── */}
-      <section className="py-24 border-t border-white/5">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
-          <div className="md:col-span-4">
-            <AnimateIn direction="up" delay={0} className="md:sticky md:top-28">
-              <SectionHeader
-                eyebrow="Timeline"
-                title="The path so far"
-                description={`${STATS.yearsBuilding} years of building products, from Pyvot360 in 2020 to production SaaS today.`}
-              />
-            </AnimateIn>
-          </div>
-
-          <div className="md:col-span-8">
-            <div className="relative">
-              {/* Vertical track */}
-              <div
-                className="absolute left-[7px] top-2 bottom-2 w-px bg-white/15"
-                aria-hidden
-              />
-              <ol className="flex flex-col gap-10">
-                {timeline.map((item, i) => {
-                  const isNow = i === timeline.length - 1;
-                  return (
-                    <li key={item.milestone}>
-                      <AnimateIn
-                        direction="up"
-                        delay={Math.min(i * 0.08, 0.4)}
-                        className="flex gap-8 items-start"
-                      >
-                        <span
-                          className={`relative shrink-0 mt-1 w-[15px] h-[15px] rounded-full border-2 border-primary ${
-                            isNow ? "bg-primary glow-dot" : "bg-background-dark"
-                          }`}
-                          aria-hidden
-                        />
-                        <div>
-                          <p className="flex items-center gap-3 mb-1.5">
-                            <span className="text-primary-soft text-xs font-bold uppercase tracking-widest">
-                              {item.period}
-                            </span>
-                            {isNow && (
-                              <span className="rounded-full bg-primary/10 border border-primary/30 text-primary-soft text-[10px] font-bold uppercase tracking-widest px-2 py-0.5">
-                                Now
-                              </span>
-                            )}
-                          </p>
-                          <p className="text-white font-bold text-base mb-1.5">
-                            {item.milestone}
-                          </p>
-                          <p className="text-white/70 text-base leading-relaxed text-pretty">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </AnimateIn>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    
 
       {/* ─── Final CTA ────────────────────────────────────────────────────── */}
       <CTASection
