@@ -86,35 +86,60 @@ const interests = [
 const experience = [
   {
     period: "Aug 2026 to Present",
+    start: "2026-08",
+    current: true,
     role: "Software Engineer",
     company: "Rexta Technologies",
     note: "Independent Contractor, project-based",
+    metricValue: "Almost 200",
+    metricLabel: "Ren Power users in its first week, built alongside the founder",
+    impact:
+      "Owned RIOS features end to end and presented the demo to Nigerdock, a potential client.",
     detail:
-      "Worked alongside the Rexta founder on Ren Power Group, a multi-role solar marketplace that onboarded almost 200 users in its first week. Owned RIOS features end to end across dashboards, media intelligence, sentiment analysis reporting and GRI reporting. Presented a RIOS feature demo to Nigerdock, a potential client.",
+      "Work spans Ren Power Group, a multi-role solar marketplace, and RIOS dashboards with media intelligence, sentiment analysis and GRI reporting.",
+    chips: ["Ren Power Group", "RIOS", "Nigerdock demo", "Contractor"],
   },
   {
     period: "Jun 2024 to Nov 2024",
+    start: "2024-06",
+    current: false,
     role: "Software Development Intern and Backend Development Instructor",
     company: "ValueMax, Coder's Hub Ibadan",
     note: "SIWES / Industrial Training",
+    metricValue: "4",
+    metricLabel: "students taught Node.js and backend fundamentals",
+    impact: "Built for real users while teaching the stack behind it.",
     detail:
-      "Redesigned the City Gates Food Bank website with React and Next.js and built the Accommediary web dashboard. Taught Node.js and backend fundamentals to 4 students.",
+      "Redesigned the City Gates Food Bank website with React and Next.js. Built the Accommediary web dashboard.",
+    chips: ["City Gates Food Bank", "Accommediary", "React", "Next.js", "Node.js"],
   },
   {
     period: "2022 to Present",
+    start: "2022",
+    current: false,
     role: "Independent Software Engineer",
     company: "Freelance",
-    note: "Full-stack product work",
+    note: "Concurrent product work",
+    metricValue: "4",
+    metricLabel: "product areas: education, risk, booking and business",
+    impact: "Freelance product work that still runs alongside contract roles.",
     detail:
-      "Built and deployed full-stack applications across education, risk intelligence, booking and business use cases. Work covers Node.js and Express APIs with PostgreSQL, MongoDB, Firebase and Supabase, plus auth, payments, messaging and file storage.",
+      "Node.js and Express APIs with PostgreSQL, MongoDB, Firebase and Supabase. Auth, payments, messaging and file storage in production apps.",
+    chips: ["Education", "Risk intelligence", "Booking", "Node.js", "PostgreSQL", "Supabase"],
   },
   {
     period: "Feb 2020 to Apr 2022",
+    start: "2020-02",
+    current: false,
     role: "Frontend Engineer",
     company: "Pyvot360, Ibadan",
-    note: "Frontend engineering",
+    note: "The foundation",
+    metricValue: "2+ yrs",
+    metricLabel: "building responsive React interfaces in Ibadan",
+    impact: "Performance and accessibility were part of the job from the start.",
     detail:
-      "Built responsive React interfaces with reusable components. Worked on lazy loading, code splitting, metadata optimisation and accessible patterns aligned with WCAG.",
+      "Reusable components, lazy loading, code splitting and metadata optimisation. Accessible patterns aligned with WCAG.",
+    chips: ["React", "Performance", "SEO metadata", "WCAG"],
   },
 ];
 
@@ -280,95 +305,195 @@ export default function AboutPage() {
       </section>
 
 
-      {/* ─── Section · Experience and Education ─────────────────────────── */}
+      {/* ─── Section · Experience timeline and Education ──────────────── */}
       <section className="py-24 border-t border-white/5">
         <AnimateIn direction="up" delay={0} className="mb-14">
           <SectionHeader
             eyebrow="Experience"
             title="Where I have worked."
-            description="Formal work history in CV order, with dates and proof for each role."
+            description="Current role first. Proof and numbers before duties."
           />
         </AnimateIn>
 
-        <ul className="border-t border-white/5">
+        <ol className="relative">
+          <span
+            aria-hidden
+            className="absolute left-[11px] md:left-[15px] top-3 bottom-3 w-[2px] rounded-full bg-gradient-to-b from-primary via-primary/45 to-white/10"
+          />
           {experience.map((job, i) => (
-            <li key={`${job.company}-${job.role}`} className="border-b border-white/5">
-              <AnimateIn
-                direction="up"
-                delay={Math.min(i * 0.08, 0.4)}
-                className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 items-start"
+            <li
+              key={`${job.company}-${job.role}`}
+              className="group relative pl-12 md:pl-20 pb-8 md:pb-10 last:pb-0"
+            >
+              <span
+                aria-hidden
+                className={`absolute left-0 top-7 md:top-9 z-10 flex h-6 w-6 md:h-8 md:w-8 items-center justify-center rounded-full border transition-transform duration-300 group-hover:scale-110 ${
+                  job.current
+                    ? "border-primary bg-primary shadow-[0_0_24px_rgba(222,27,27,0.75)]"
+                    : "border-primary/60 bg-background-dark shadow-[0_0_14px_rgba(222,27,27,0.35)]"
+                }`}
               >
-                <div className="md:col-span-3">
-                  <p className="text-primary-soft text-xs font-bold uppercase tracking-widest">
-                    {job.period}
-                  </p>
-                  <p className="text-white/40 text-sm mt-2">{job.note}</p>
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="text-white font-extrabold text-xl tracking-tight text-balance">
-                    {job.role}
-                  </h3>
-                  <p className="text-white/60 font-bold mt-1.5">{job.company}</p>
-                </div>
-                <p className="md:col-span-5 text-white/70 text-base leading-relaxed text-pretty">
-                  {job.detail}
-                </p>
+                {job.current ? (
+                  <>
+                    <span className="absolute inset-0 rounded-full bg-primary/40 animate-ping" />
+                    <span className="relative h-2.5 w-2.5 md:h-3 md:w-3 rounded-full bg-white" />
+                  </>
+                ) : (
+                  <span className="h-2 w-2 md:h-2.5 md:w-2.5 rounded-full bg-primary-soft" />
+                )}
+              </span>
+
+              <AnimateIn direction="up" delay={Math.min(i * 0.08, 0.32)}>
+                <article
+                  className={`rounded-md border p-6 md:p-8 transition duration-300 group-hover:-translate-y-1 ${
+                    job.current
+                      ? "border-primary/50 bg-surface shadow-[0_0_50px_rgba(222,27,27,0.16)] group-hover:border-primary"
+                      : "border-white/8 bg-surface group-hover:border-primary/40"
+                  }`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_230px] gap-7 lg:gap-10">
+                    <div className="min-w-0">
+                      <p className="flex flex-wrap items-center gap-3">
+                        <time
+                          dateTime={job.start}
+                          className="font-mono text-primary-soft text-xs md:text-sm font-bold uppercase tracking-[0.18em]"
+                        >
+                          {job.period}
+                        </time>
+                        {job.current ? (
+                          <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">
+                            Current role
+                          </span>
+                        ) : null}
+                      </p>
+
+                      <h3
+                        className={`mt-4 text-white font-extrabold tracking-tight text-balance ${
+                          job.current
+                            ? "text-3xl md:text-5xl leading-[1.02]"
+                            : "text-2xl md:text-3xl leading-tight"
+                        }`}
+                      >
+                        {job.role}
+                      </h3>
+                      <p className="mt-2.5 text-base md:text-lg font-bold text-white/85">
+                        {job.company}
+                        <span className="font-semibold text-white/45">
+                          {"  ·  "}
+                          {job.note}
+                        </span>
+                      </p>
+
+                      <p className="mt-5 max-w-2xl text-base md:text-lg font-semibold leading-relaxed text-white/90 text-pretty">
+                        {job.impact}
+                      </p>
+                      <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-white/65 text-pretty">
+                        {job.detail}
+                      </p>
+
+                      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Proof and stack">
+                        {job.chips.map((chip) => (
+                          <li
+                            key={chip}
+                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75"
+                          >
+                            {chip}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div
+                      className={`self-start rounded-md border p-5 md:p-6 ${
+                        job.current
+                          ? "border-primary/40 bg-primary/10"
+                          : "border-white/8 bg-background-dark/60"
+                      }`}
+                    >
+                      <p
+                        className={`font-extrabold tracking-tight text-white ${
+                          job.current ? "text-4xl md:text-5xl" : "text-4xl"
+                        }`}
+                      >
+                        {job.metricValue}
+                      </p>
+                      <p className="mt-2 text-sm font-semibold leading-relaxed text-white/70">
+                        {job.metricLabel}
+                      </p>
+                    </div>
+                  </div>
+                </article>
               </AnimateIn>
             </li>
           ))}
-        </ul>
+        </ol>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-20 mt-20">
-          <div className="md:col-span-4">
-            <AnimateIn direction="up" delay={0}>
-              <SectionHeader eyebrow="Education" title="Education." />
-            </AnimateIn>
-          </div>
-          <div className="md:col-span-8">
-            <AnimateIn direction="up" delay={0.1}>
-              <div className="bg-surface border border-white/5 rounded-md p-8">
-                <h3 className="text-white font-extrabold text-2xl tracking-tight text-balance">
-                  B.Tech Information Systems
-                </h3>
-                <p className="text-white/60 font-bold mt-1.5">
-                  Federal University of Technology Akure (FUTA)
-                </p>
-                <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
-                  <div>
-                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
-                      Graduated
-                    </dt>
-                    <dd className="text-white font-extrabold text-lg">
-                      November 2026
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
-                      Result
-                    </dt>
-                    <dd className="text-white font-extrabold text-lg">
-                      First Class
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
-                      CGPA
-                    </dt>
-                    <dd className="text-white font-extrabold text-lg">
-                      4.51 of 5.0
-                    </dd>
-                  </div>
-                </dl>
-                <p className="text-white/70 text-base leading-relaxed text-pretty mt-8">
-                  Started in October 2021. Co-authored a TheoGrader paper
-                  presented at SOCTHADICKconf&rsquo;26 at the University of
-                  Ibadan in October 2026. The pilot reached MAE 4.05 and
-                  79.75% accuracy on 5 real FUTA scripts, a feasibility
-                  result rather than full validation.
-                </p>
+        <div className="relative mt-16 md:mt-20 pl-12 md:pl-20">
+          <span
+            aria-hidden
+            className="absolute left-[11px] md:left-[15px] top-3 bottom-3 w-[2px] rounded-full bg-gradient-to-b from-primary/70 via-primary/30 to-transparent"
+          />
+          <span
+            aria-hidden
+            className="absolute left-0 top-9 z-10 flex h-6 w-6 md:h-8 md:w-8 items-center justify-center rounded-full border border-primary bg-primary shadow-[0_0_24px_rgba(222,27,27,0.65)]"
+          >
+            <span className="h-2.5 w-2.5 md:h-3 md:w-3 rounded-full bg-white" />
+          </span>
+
+          <AnimateIn direction="up" delay={0.05}>
+            <article className="group rounded-md border border-primary/40 bg-surface p-6 md:p-8 shadow-[0_0_50px_rgba(222,27,27,0.12)] transition duration-300 hover:-translate-y-1 hover:border-primary">
+              <p className="font-mono text-primary-soft text-xs md:text-sm font-bold uppercase tracking-[0.18em]">
+                Education · <time dateTime="2026-11">November 2026</time>
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_250px] gap-8 lg:gap-10">
+                <div className="min-w-0">
+                  <h3 className="text-white font-extrabold text-3xl md:text-4xl tracking-tight text-balance">
+                    B.Tech Information Systems
+                  </h3>
+                  <p className="mt-2.5 text-base md:text-lg font-bold text-white/85">
+                    Federal University of Technology Akure (FUTA)
+                    <span className="font-semibold text-white/45">
+                      {"  ·  "}Started October 2021
+                    </span>
+                  </p>
+                  <p className="mt-5 max-w-2xl text-base md:text-lg font-semibold leading-relaxed text-white/90 text-pretty">
+                    Co-authored a TheoGrader paper presented at
+                    SOCTHADICKconf&rsquo;26 in October 2026.
+                  </p>
+                  <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-white/65 text-pretty">
+                    Pilot reached MAE 4.05 and 79.75% accuracy on 5 real FUTA
+                    scripts. A feasibility result, not full validation.
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label="Education proof">
+                    {["TheoGrader paper", "SOCTHADICKconf'26", "FUTA"].map(
+                      (chip) => (
+                        <li
+                          key={chip}
+                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75"
+                        >
+                          {chip}
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
+
+                <div className="self-start rounded-md border border-primary/40 bg-primary/10 p-5 md:p-6">
+                  <p className="inline-flex rounded-full bg-primary px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">
+                    First Class
+                  </p>
+                  <p className="mt-4 text-5xl font-extrabold tracking-tight text-white">
+                    4.51
+                    <span className="text-xl font-bold text-white/55"> of 5.0</span>
+                  </p>
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-white/70">
+                    CGPA, B.Tech Information Systems
+                  </p>
+                </div>
               </div>
-            </AnimateIn>
-          </div>
+            </article>
+          </AnimateIn>
         </div>
       </section>
 
