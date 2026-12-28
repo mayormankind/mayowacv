@@ -29,14 +29,14 @@ import { SITE, STATS } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "About | Full-Stack Product Engineer",
   description:
-    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 3+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
+    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 6+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
   alternates: {
     canonical: `${BASE_URL}/about`,
   },
   openGraph: {
     title: "About Mayowa Makinde | Full-Stack Product Engineer",
     description:
-      "Mayowa Makinde — Full-Stack Product Engineer based in Nigeria. 3+ years building SaaS platforms, dashboards, and scalable web applications.",
+      "Mayowa Makinde — Full-Stack Product Engineer based in Nigeria. 6+ years building SaaS platforms, dashboards, and scalable web applications.",
     url: `${BASE_URL}/about`,
     images: [
       {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     title: "About Mayowa Makinde | Full-Stack Product Engineer",
     description:
-      "Full-Stack Product Engineer based in Nigeria. 3+ years building SaaS platforms and scalable web applications.",
+      "Full-Stack Product Engineer based in Nigeria. 6+ years building SaaS platforms and scalable web applications.",
     images: [OG_IMAGE],
   },
 };
@@ -85,34 +85,80 @@ const interests = [
 
 const timeline = [
   {
-    period: "2021",
-    milestone: "Started learning web development",
+    period: "Feb 2020",
+    milestone: "Frontend Engineer at Pyvot360",
     detail:
-      "Fell in love with the idea of creating anything from an idea and a text editor.",
+      "Started at Pyvot360 in Ibadan building responsive React interfaces with reusable components.",
+  },
+  {
+    period: "Oct 2021",
+    milestone: "Started B.Tech Information Systems at FUTA",
+    detail:
+      "Began Information Systems at the Federal University of Technology Akure while continuing to build.",
   },
   {
     period: "2022",
-    milestone: "Built first client project",
+    milestone: "Independent Software Engineer",
     detail:
-      "Delivered a real product for a real person. Realized this was what I wanted to do.",
+      "Started independent full-stack work across education, risk intelligence, booking and business products.",
   },
   {
-    period: "2023",
-    milestone: "Started freelancing",
+    period: "Jun to Nov 2024",
+    milestone: "ValueMax SIWES",
     detail:
-      "Began working with early-stage startups and solo founders on web products.",
+      "Software Development Intern and Backend Development Instructor at ValueMax, Coder's Hub Ibadan. Taught backend fundamentals to 4 students.",
   },
   {
-    period: "2024",
-    milestone: "Built SaaS products",
+    period: "Aug 2026",
+    milestone: "Software Engineer contractor at Rexta Technologies",
     detail:
-      "Shipped subscription platforms, dashboards, and multi-tenant applications end-to-end.",
+      "Worked alongside the Rexta founder on Ren Power Group and owned RIOS features end to end.",
+  },
+  {
+    period: "Nov 2026",
+    milestone: "Graduated FUTA with First Class",
+    detail:
+      "B.Tech Information Systems with CGPA 4.51 of 5.0. TheoGrader paper presented at SOCTHADICKconf'26 in Oct 2026.",
   },
   {
     period: "Present",
     milestone: "Today",
+    detail: "Building full-stack products and open to remote work.",
+  },
+];
+
+const experience = [
+  {
+    period: "Aug 2026 to Present",
+    role: "Software Engineer",
+    company: "Rexta Technologies",
+    note: "Independent Contractor, project-based",
     detail:
-      "Still building, still learning, and still looking for interesting problems to solve.",
+      "Worked alongside the Rexta founder on Ren Power Group, a multi-role solar marketplace that onboarded almost 200 users in its first week. Owned RIOS features end to end across dashboards, media intelligence, sentiment analysis reporting and GRI reporting. Presented a RIOS feature demo to Nigerdock, a potential client.",
+  },
+  {
+    period: "Jun 2024 to Nov 2024",
+    role: "Software Development Intern and Backend Development Instructor",
+    company: "ValueMax, Coder's Hub Ibadan",
+    note: "SIWES / Industrial Training",
+    detail:
+      "Redesigned the City Gates Food Bank website with React and Next.js and built the Accommediary web dashboard. Taught Node.js and backend fundamentals to 4 students.",
+  },
+  {
+    period: "2022 to Present",
+    role: "Independent Software Engineer",
+    company: "Freelance",
+    note: "Full-stack product work",
+    detail:
+      "Built and deployed full-stack applications across education, risk intelligence, booking and business use cases. Work covers Node.js and Express APIs with PostgreSQL, MongoDB, Firebase and Supabase, plus auth, payments, messaging and file storage.",
+  },
+  {
+    period: "Feb 2020 to Apr 2022",
+    role: "Frontend Engineer",
+    company: "Pyvot360, Ibadan",
+    note: "Frontend engineering",
+    detail:
+      "Built responsive React interfaces with reusable components. Worked on lazy loading, code splitting, metadata optimisation and accessible patterns aligned with WCAG.",
   },
 ];
 
@@ -277,6 +323,99 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* ─── Section · Experience and Education ─────────────────────────── */}
+      <section className="py-24 border-t border-white/5">
+        <AnimateIn direction="up" delay={0} className="mb-14">
+          <SectionHeader
+            eyebrow="Experience"
+            title="Where I have worked."
+            description="Roles in the same order as my CV, with the proof that matters for each one."
+          />
+        </AnimateIn>
+
+        <ul className="border-t border-white/5">
+          {experience.map((job, i) => (
+            <li key={`${job.company}-${job.role}`} className="border-b border-white/5">
+              <AnimateIn
+                direction="up"
+                delay={Math.min(i * 0.08, 0.4)}
+                className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 items-start"
+              >
+                <div className="md:col-span-3">
+                  <p className="text-primary-soft text-xs font-bold uppercase tracking-widest">
+                    {job.period}
+                  </p>
+                  <p className="text-white/40 text-sm mt-2">{job.note}</p>
+                </div>
+                <div className="md:col-span-4">
+                  <h3 className="text-white font-extrabold text-xl tracking-tight text-balance">
+                    {job.role}
+                  </h3>
+                  <p className="text-white/60 font-bold mt-1.5">{job.company}</p>
+                </div>
+                <p className="md:col-span-5 text-white/70 text-base leading-relaxed text-pretty">
+                  {job.detail}
+                </p>
+              </AnimateIn>
+            </li>
+          ))}
+        </ul>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-20 mt-20">
+          <div className="md:col-span-4">
+            <AnimateIn direction="up" delay={0}>
+              <SectionHeader eyebrow="Education" title="Education." />
+            </AnimateIn>
+          </div>
+          <div className="md:col-span-8">
+            <AnimateIn direction="up" delay={0.1}>
+              <div className="bg-surface border border-white/5 rounded-md p-8">
+                <h3 className="text-white font-extrabold text-2xl tracking-tight text-balance">
+                  B.Tech Information Systems
+                </h3>
+                <p className="text-white/60 font-bold mt-1.5">
+                  Federal University of Technology Akure (FUTA)
+                </p>
+                <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+                  <div>
+                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
+                      Graduated
+                    </dt>
+                    <dd className="text-white font-extrabold text-lg">
+                      November 2026
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
+                      Result
+                    </dt>
+                    <dd className="text-white font-extrabold text-lg">
+                      First Class
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-white/40 text-xs font-bold uppercase tracking-[0.25em] mb-2">
+                      CGPA
+                    </dt>
+                    <dd className="text-white font-extrabold text-lg">
+                      4.51 of 5.0
+                    </dd>
+                  </div>
+                </dl>
+                <p className="text-white/70 text-base leading-relaxed text-pretty mt-8">
+                  Started in October 2021. Co-authored a TheoGrader paper
+                  presented at SOCTHADICKconf&rsquo;26 at the University of
+                  Ibadan in October 2026. The pilot reached MAE 4.05 and
+                  79.75% accuracy on 5 real FUTA scripts, a feasibility
+                  result rather than full validation.
+                </p>
+              </div>
+            </AnimateIn>
+          </div>
+        </div>
+      </section>
+
       {/* ─── Section 3 · Toolbox ─────────────────────────────────────────── */}
       <section
         id="toolbox"
@@ -399,7 +538,7 @@ export default function AboutPage() {
               <SectionHeader
                 eyebrow="Timeline"
                 title="The path so far"
-                description={`${STATS.yearsBuilding} years of building products — from the first line of code to production SaaS.`}
+                description={`${STATS.yearsBuilding} years of building products, from Pyvot360 in 2020 to production SaaS today.`}
               />
             </AnimateIn>
           </div>

@@ -11,7 +11,7 @@ import TextLightUp from "@/components/ui/TextLightUp";
 export const metadata: Metadata = {
   title: "About Mayowa Makinde | Full-Stack Product Engineer",
   description:
-    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 3+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
+    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 6+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
   keywords: [
     "About Mayowa Makinde",
     "Full-Stack Engineer Nigeria",
@@ -98,7 +98,7 @@ export default function page() {
                   className="text-base leading-relaxed max-w-2xl mb-6"
                   delay={0.35}
                 >
-                  I’m a product-minded full-stack engineer who turns ideas into polished, revenue-driving web applications. With over 3 years of experience, I help founders and teams build products that users love and businesses can scale.
+                  I’m a product-minded full-stack engineer who turns ideas into polished, revenue-driving web applications. With over 6 years of experience, I help founders and teams build products that users love and businesses can scale.
                 </TextLightUp>
                 <TextLightUp
                   className="text-base leading-relaxed max-w-2xl"

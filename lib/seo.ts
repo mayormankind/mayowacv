@@ -29,7 +29,7 @@ export function buildPersonSchema() {
     telephone: SITE.phoneHref,
     jobTitle: "Full-Stack Product Engineer",
     description:
-      "Full-Stack Engineer with 3+ years specializing in high-performance SaaS platforms, data-driven dashboards, and scalable web applications using Next.js and React.",
+      "Full-Stack Engineer with 6+ years specializing in high-performance SaaS platforms, data-driven dashboards, and scalable web applications using Next.js and React.",
     nationality: {
       "@type": "Country",
       name: "Nigeria",
@@ -115,7 +115,7 @@ export function buildProfilePageSchema() {
     url: `${BASE_URL}/about`,
     name: "About Mayowa Makinde — Full-Stack Product Engineer",
     description:
-      "Learn about Mayowa Makinde, a Full-Stack Product Engineer based in Nigeria with 3+ years building SaaS platforms and scalable web applications.",
+      "Learn about Mayowa Makinde, a Full-Stack Product Engineer based in Nigeria with 6+ years building SaaS platforms and scalable web applications.",
     inLanguage: "en",
     isPartOf: {
       "@type": "WebSite",
