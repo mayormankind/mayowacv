@@ -88,37 +88,37 @@ const timeline = [
     period: "Feb 2020",
     milestone: "Frontend Engineer at Pyvot360",
     detail:
-      "Started at Pyvot360 in Ibadan building responsive React interfaces with reusable components.",
+      "First frontend role, building interfaces in Ibadan.",
   },
   {
     period: "Oct 2021",
     milestone: "Started B.Tech Information Systems at FUTA",
     detail:
-      "Began Information Systems at the Federal University of Technology Akure while continuing to build.",
+      "Started Information Systems at FUTA.",
   },
   {
     period: "2022",
     milestone: "Independent Software Engineer",
     detail:
-      "Started independent full-stack work across education, risk intelligence, booking and business products.",
+      "Went independent with full-stack product work.",
   },
   {
     period: "Jun to Nov 2024",
     milestone: "ValueMax SIWES",
     detail:
-      "Software Development Intern and Backend Development Instructor at ValueMax, Coder's Hub Ibadan. Taught backend fundamentals to 4 students.",
+      "Industrial training and backend teaching at ValueMax.",
   },
   {
     period: "Aug 2026",
     milestone: "Software Engineer contractor at Rexta Technologies",
     detail:
-      "Worked alongside the Rexta founder on Ren Power Group and owned RIOS features end to end.",
+      "Joined Rexta Technologies as a contractor.",
   },
   {
     period: "Nov 2026",
     milestone: "Graduated FUTA with First Class",
     detail:
-      "B.Tech Information Systems with CGPA 4.51 of 5.0. TheoGrader paper presented at SOCTHADICKconf'26 in Oct 2026.",
+      "Finished my degree and presented the TheoGrader paper.",
   },
   {
     period: "Present",
@@ -330,7 +330,7 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="Experience"
             title="Where I have worked."
-            description="Roles in the same order as my CV, with the proof that matters for each one."
+            description="Formal work history in CV order, with dates and proof for each role."
           />
         </AnimateIn>
 
