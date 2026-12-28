@@ -25,18 +25,19 @@ import CTASection from "@/components/sections/CTASection";
 import { TechIconGrid } from "@/components/ui/TechStack";
 import { toolsOfTrade, currentlyExploring } from "@/lib/data/stack";
 import { SITE, STATS } from "@/lib/site-config";
+import ExperienceWild from "@/components/about/ExperienceWild";
 
 export const metadata: Metadata = {
   title: "About | Full-Stack Product Engineer",
   description:
-    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 3+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
+    "Mayowa Makinde is a Full-Stack Product Engineer based in Nigeria with 6+ years building SaaS platforms and scalable web applications using Next.js, React, and TypeScript.",
   alternates: {
     canonical: `${BASE_URL}/about`,
   },
   openGraph: {
     title: "About Mayowa Makinde | Full-Stack Product Engineer",
     description:
-      "Mayowa Makinde — Full-Stack Product Engineer based in Nigeria. 3+ years building SaaS platforms, dashboards, and scalable web applications.",
+      "Mayowa Makinde — Full-Stack Product Engineer based in Nigeria. 6+ years building SaaS platforms, dashboards, and scalable web applications.",
     url: `${BASE_URL}/about`,
     images: [
       {
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     title: "About Mayowa Makinde | Full-Stack Product Engineer",
     description:
-      "Full-Stack Product Engineer based in Nigeria. 3+ years building SaaS platforms and scalable web applications.",
+      "Full-Stack Product Engineer based in Nigeria. 6+ years building SaaS platforms and scalable web applications.",
     images: [OG_IMAGE],
   },
 };
@@ -81,39 +82,6 @@ const interests = [
   { Icon: LayoutPanelTop, label: "Interfaces" },
   { Icon: Wrench, label: "Developer Tools" },
   { Icon: Github, label: "Open Source" },
-];
-
-const timeline = [
-  {
-    period: "2021",
-    milestone: "Started learning web development",
-    detail:
-      "Fell in love with the idea of creating anything from an idea and a text editor.",
-  },
-  {
-    period: "2022",
-    milestone: "Built first client project",
-    detail:
-      "Delivered a real product for a real person. Realized this was what I wanted to do.",
-  },
-  {
-    period: "2023",
-    milestone: "Started freelancing",
-    detail:
-      "Began working with early-stage startups and solo founders on web products.",
-  },
-  {
-    period: "2024",
-    milestone: "Built SaaS products",
-    detail:
-      "Shipped subscription platforms, dashboards, and multi-tenant applications end-to-end.",
-  },
-  {
-    period: "Present",
-    milestone: "Today",
-    detail:
-      "Still building, still learning, and still looking for interesting problems to solve.",
-  },
 ];
 
 const glance = [
@@ -277,6 +245,20 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* ─── Section · Experience chapters and Education finale ─────── */}
+      <section className="py-24 border-t border-white/5">
+        <AnimateIn direction="up" delay={0} className="mb-14">
+          <SectionHeader
+            eyebrow="Experience"
+            title="Where I have worked."
+            description="Current role first. Proof and numbers before duties."
+          />
+        </AnimateIn>
+
+        <ExperienceWild />
+      </section>
+
       {/* ─── Section 3 · Toolbox ─────────────────────────────────────────── */}
       <section
         id="toolbox"
@@ -390,72 +372,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* ─── Section 5 · Professional Timeline ───────────────────────────── */}
-      <section className="py-24 border-t border-white/5">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
-          <div className="md:col-span-4">
-            <AnimateIn direction="up" delay={0} className="md:sticky md:top-28">
-              <SectionHeader
-                eyebrow="Timeline"
-                title="The path so far"
-                description={`${STATS.yearsBuilding} years of building products — from the first line of code to production SaaS.`}
-              />
-            </AnimateIn>
-          </div>
-
-          <div className="md:col-span-8">
-            <div className="relative">
-              {/* Vertical track */}
-              <div
-                className="absolute left-[7px] top-2 bottom-2 w-px bg-white/15"
-                aria-hidden
-              />
-              <ol className="flex flex-col gap-10">
-                {timeline.map((item, i) => {
-                  const isNow = i === timeline.length - 1;
-                  return (
-                    <li key={item.milestone}>
-                      <AnimateIn
-                        direction="up"
-                        delay={Math.min(i * 0.08, 0.4)}
-                        className="flex gap-8 items-start"
-                      >
-                        <span
-                          className={`relative shrink-0 mt-1 w-[15px] h-[15px] rounded-full border-2 border-primary ${
-                            isNow ? "bg-primary glow-dot" : "bg-background-dark"
-                          }`}
-                          aria-hidden
-                        />
-                        <div>
-                          <p className="flex items-center gap-3 mb-1.5">
-                            <span className="text-primary-soft text-xs font-bold uppercase tracking-widest">
-                              {item.period}
-                            </span>
-                            {isNow && (
-                              <span className="rounded-full bg-primary/10 border border-primary/30 text-primary-soft text-[10px] font-bold uppercase tracking-widest px-2 py-0.5">
-                                Now
-                              </span>
-                            )}
-                          </p>
-                          <p className="text-white font-bold text-base mb-1.5">
-                            {item.milestone}
-                          </p>
-                          <p className="text-white/70 text-base leading-relaxed text-pretty">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </AnimateIn>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    
 
       {/* ─── Final CTA ────────────────────────────────────────────────────── */}
       <CTASection

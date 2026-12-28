@@ -14,6 +14,6 @@ export const SITE = {
 } as const;
 
 export const STATS = {
-  yearsBuilding: "3+",
+  yearsBuilding: "6+",
   projectsDelivered: "10+",
 } as const;

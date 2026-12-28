@@ -1,7 +1,7 @@
 # Mayowa Makinde — Full-Stack Product Engineer
 
 > Portfolio of Mayowa Makinde, a Full-Stack Product Engineer based in Nigeria
-> with 3+ years of experience building high-performance SaaS platforms,
+> with 6+ years of experience building high-performance SaaS platforms,
 > data-driven dashboards, and scalable web applications using Next.js, React,
 > TypeScript, Node.js, and Supabase/PostgreSQL. Available for freelance,
 > contract, and full-time product engineering work, working worldwide (WAT, UTC+1).
